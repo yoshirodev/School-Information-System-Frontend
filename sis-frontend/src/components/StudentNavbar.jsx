@@ -21,7 +21,6 @@ const navigationItems = [
   { label: "Profile", page: "profile", path: "/Portal_Student_Profile", icon: UserRound },
   { label: "Subjects", page: "subjects", path: "/Portal_Student_Subjects", icon: BookOpen },
   { label: "Grades", page: "grades", path: "/Portal_Student_Grades", icon: ClipboardPenLine },
-  { label: "Clearance", page: "clearance", path: "/Portal_Student_Clearance", icon: FileText },
   { label: "Request", page: "request", path: "/Portal_Student_Request", icon: FileOutput },
 ];
 
