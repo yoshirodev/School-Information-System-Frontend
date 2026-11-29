@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { generateShsSchedule } from "../../data/shsAutoScheduler";
+import { shsScheduleConfig } from "../../data/shsScheduleData";
 import {
     jhsSections,
     shsSections,
@@ -132,6 +133,9 @@ export default function EnrollmentMain() {
 
     const [errors, setErrors] = useState({});
     const [status, setStatus] = useState("");
+
+    const [shsSchedule, setShsSchedule] = useState([]);
+    const [shsScheduleError, setShsScheduleError] = useState("");
 
     const gradeLevels = [
         { value: "7", label: "Grade 7" },
@@ -609,6 +613,24 @@ export default function EnrollmentMain() {
         return Object.keys(newErrors).length === 0;
     };
 
+    const handleGenerateShsSchedule = () => {
+        const result = generateShsSchedule({
+            gradeLevel: formData.gradeLevel,
+            selectedElectives: formData.shsSelectedElectives,
+        });
+
+        if (!result.success) {
+            setShsSchedule([]);
+            setShsScheduleError(result.message);
+            return false;
+        }
+
+        setShsSchedule(result.schedule);
+        setShsScheduleError("");
+
+        return true;
+    };
+
     const handleShsTrackChange = (trackId) => {
         setActiveShsTrack(trackId);
 
@@ -743,22 +765,43 @@ export default function EnrollmentMain() {
                 break;
             }
             case 15:
-                // JHS enrollment page → final submission
-                setCurrentStep(17);
+                // JHS schedule → Confirmation
+                setCurrentStep(18);
                 setStatus("");
                 setErrors({});
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 break;
-            case 16:
-                // Validate SHS track and elective selections
-                if (!validateShsSelection()) return;
+            case 16: {
+                if (formData.shsSelectedElectives.length < 2) {
+                    alert("Please select at least 2 electives.");
+                    return;
+                }
 
+                const result = generateShsSchedule({
+                    gradeLevel: formData.gradeLevel,
+                    selectedElectives: formData.shsSelectedElectives,
+                });
+
+                if (!result.success) {
+                    setShsSchedule([]);
+                    setShsScheduleError(result.message);
+                    alert(result.message);
+                    return;
+                }
+
+                setShsSchedule(result.schedule);
+                setShsScheduleError("");
                 setCurrentStep(17);
+                break;
+            }
+            case 17:
+                // SHS schedule → Confirmation
+                setCurrentStep(18);
                 setStatus("");
                 setErrors({});
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 break;
-            case 17: {
+            case 18: {
                 // Final submission for both JHS and SHS.
                 const existing = JSON.parse(
                     localStorage.getItem("enrollmentApplications") || "[]"
@@ -788,7 +831,7 @@ export default function EnrollmentMain() {
                     "latestEnrollmentApplication",
                     JSON.stringify(application)
                 );
-                return;
+                break;
             }
             default:
                 break;
@@ -1050,6 +1093,67 @@ export default function EnrollmentMain() {
 
         setStatus("");
     };
+
+        // SHS TRACK INFORMATION
+    const shsTrackInfo = shsEnrollmentData.tracks[activeShsTrack];
+
+    const allShsClusters = Object.values(shsEnrollmentData.tracks)
+        .flatMap(track =>
+            track.clusters.map(cluster => ({
+                ...cluster,
+                trackName: track.name,
+            }))
+        );
+
+    // SELECTED ELECTIVES
+    const shsElectiveDetails = formData.shsSelectedElectives.map(elective => {
+        const cluster = allShsClusters.find(
+            item => item.id === elective.clusterId
+        );
+
+        return {
+            ...elective,
+            clusterName: cluster?.name || "Unspecified Cluster",
+            trackName: cluster?.trackName || "Unspecified Track",
+        };
+    });
+
+    // UNIQUE SCHEDULED SUBJECTS
+    const shsDisplayedSubjects = [
+        ...new Map(
+            shsSchedule.map(subject => [
+                subject.subject,
+                subject,
+            ])
+        ).values(),
+    ];
+
+    // WEEKLY TIMETABLE ROWS
+    const shsScheduleRows = [
+        ...new Map(
+            shsSchedule.map(item => [
+                `${item.startTime}-${item.endTime}`,
+                {
+                    type: "class",
+                    startTime: item.startTime,
+                    endTime: item.endTime,
+                },
+            ])
+        ).values(),
+
+        ...shsScheduleConfig.breaks
+            .filter(item =>
+                ["Morning Recess", "Lunch Break"].includes(item.name)
+            )
+            .map(item => ({
+                type: "break",
+                name: item.name,
+                startTime: item.start,
+                endTime: item.end,
+            })),
+    ].sort((a, b) =>
+        a.startTime.localeCompare(b.startTime)
+    );
 
     // porgress calculation for the progress bar, since the first 3 steps are considered as one step in the progress bar
     // Progress calculation
@@ -5009,6 +5113,580 @@ export default function EnrollmentMain() {
                 </div>
             )}
 
+            {/* ==============================
+                SCREEN 17: SENIOR HIGH SCHOOL TIME TABLE
+            ============================== */}
+            {currentStep === 17 && (
+                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+
+                    <div className="bg-white rounded-[10px] w-full max-w-[1366px] px-5 sm:px-10 py-8">
+
+                        {/* PAGE HEADER */}
+                        <div className="mb-8">
+                            <p className="text-[#2B75D8] font-poppins text-sm font-medium mb-2">
+                                SENIOR HIGH SCHOOL
+                            </p>
+
+                            <h1 className="text-[#2B75D8] font-poppins text-xl sm:text-[28px] font-semibold">
+                                Enrollment Information
+                            </h1>
+
+                            <p className="text-gray-500 font-poppins text-sm mt-2">
+                                Review your selected track, electives, and generated weekly class schedule.
+                            </p>
+                        </div>
+
+                        {/* STUDENT INFORMATION */}
+                        <section className="border border-gray-200 rounded-xl p-5 mb-7">
+
+                            <h2 className="text-gray-800 font-poppins font-semibold text-lg mb-5">
+                                Student Information
+                            </h2>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                                <div>
+                                    <p className="text-gray-500 text-xs font-poppins mb-1">
+                                        Learner Reference Number
+                                    </p>
+                                    <p className="text-gray-800 font-poppins font-medium">
+                                        {formData.lrn || "Not provided"}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-gray-500 text-xs font-poppins mb-1">
+                                        Student Name
+                                    </p>
+                                    <p className="text-gray-800 font-poppins font-medium">
+                                        {[
+                                            formData.firstName,
+                                            formData.middleName,
+                                            formData.lastName,
+                                            formData.extensionName,
+                                        ].filter(Boolean).join(" ") || "Not provided"}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-gray-500 text-xs font-poppins mb-1">
+                                        Grade Level
+                                    </p>
+                                    <p className="text-gray-800 font-poppins font-medium">
+                                        Grade {formData.gradeLevel}
+                                    </p>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        {/* TRACK INFORMATION */}
+                        <section className="border border-gray-200 rounded-xl p-5 mb-7">
+
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+
+                                <div>
+                                    <h2 className="text-gray-800 font-poppins font-semibold text-lg">
+                                        Track Information
+                                    </h2>
+
+                                    <p className="text-gray-500 font-poppins text-sm mt-1">
+                                        Your selected Senior High School curriculum and track.
+                                    </p>
+                                </div>
+
+                                <span className="self-start bg-blue-50 text-[#2B75D8] rounded-full px-4 py-2 text-xs font-poppins font-semibold">
+                                    Selected Track
+                                </span>
+
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                                <div className="bg-blue-50 rounded-lg p-5">
+                                    <p className="text-gray-500 font-poppins text-sm mb-2">
+                                        Selected Track
+                                    </p>
+
+                                    <h3 className="text-[#2B75D8] text-xl font-poppins font-bold">
+                                        {shsTrackInfo?.name || "Not selected"}
+                                    </h3>
+                                </div>
+
+                                <div className="bg-gray-50 rounded-lg p-5">
+                                    <p className="text-gray-500 font-poppins text-sm mb-2">
+                                        Curriculum
+                                    </p>
+
+                                    <h3 className="text-gray-800 text-base font-poppins font-semibold">
+                                        {shsEnrollmentData.curriculum}
+                                    </h3>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        {/* SELECTED ELECTIVES */}
+                        <section className="mb-8">
+
+                            <div className="mb-4">
+                                <h2 className="text-gray-800 font-poppins font-semibold text-lg">
+                                    Selected Electives
+                                </h2>
+
+                                <p className="text-gray-500 font-poppins text-sm mt-1">
+                                    Electives selected during your enrollment.
+                                </p>
+                            </div>
+
+                            <div className="overflow-x-auto border border-gray-200 rounded-xl">
+
+                                <table className="w-full min-w-[650px] text-left">
+
+                                    <thead className="bg-blue-50">
+                                        <tr>
+                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
+                                                No.
+                                            </th>
+
+                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
+                                                Elective Subject
+                                            </th>
+
+                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
+                                                Cluster
+                                            </th>
+
+                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
+                                                Track
+                                            </th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {shsElectiveDetails.map((elective, index) => (
+                                            <tr
+                                                key={`${elective.clusterId}-${elective.subject}`}
+                                                className="border-t border-gray-100 hover:bg-gray-50 transition"
+                                            >
+                                                <td className="px-5 py-4 text-gray-600 font-poppins text-sm">
+                                                    {index + 1}
+                                                </td>
+
+                                                <td className="px-5 py-4 text-gray-800 font-poppins text-sm font-medium">
+                                                    {elective.subject}
+                                                </td>
+
+                                                <td className="px-5 py-4 text-gray-600 font-poppins text-sm">
+                                                    {elective.clusterName}
+                                                </td>
+
+                                                <td className="px-5 py-4 text-gray-600 font-poppins text-sm">
+                                                    {elective.trackName}
+                                                </td>
+                                            </tr>
+                                        ))}
+
+                                        {shsElectiveDetails.length === 0 && (
+                                            <tr>
+                                                <td
+                                                    colSpan="4"
+                                                    className="px-5 py-8 text-center text-gray-500 font-poppins text-sm"
+                                                >
+                                                    No electives selected.
+                                                </td>
+                                            </tr>
+                                        )}
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                        {/* GENERATED SUBJECTS */}
+                        <section className="mb-8">
+
+                            <div className="mb-4">
+                                <h2 className="text-gray-800 font-poppins font-semibold text-lg">
+                                    Scheduled Subjects
+                                </h2>
+
+                                <p className="text-gray-500 font-poppins text-sm mt-1">
+                                    Subjects included in your generated weekly timetable.
+                                </p>
+                            </div>
+
+                            <div className="overflow-x-auto border border-gray-200 rounded-xl">
+
+                                <table className="w-full min-w-[650px] text-left">
+
+                                    <thead className="bg-blue-50">
+                                        <tr>
+                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
+                                                No.
+                                            </th>
+
+                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
+                                                Subject / Learning Area
+                                            </th>
+
+                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
+                                                Subject Type
+                                            </th>
+
+                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
+                                                Subject Teacher
+                                            </th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {shsDisplayedSubjects.map((subject, index) => (
+                                            <tr
+                                                key={subject.subject}
+                                                className="border-t border-gray-100 hover:bg-gray-50 transition"
+                                            >
+                                                <td className="px-5 py-4 text-gray-600 font-poppins text-sm">
+                                                    {index + 1}
+                                                </td>
+
+                                                <td className="px-5 py-4 text-gray-800 font-poppins text-sm font-medium">
+                                                    {subject.subject}
+                                                </td>
+
+                                                <td className="px-5 py-4 text-gray-600 font-poppins text-sm">
+                                                    {subject.type}
+                                                </td>
+
+                                                <td className="px-5 py-4 text-gray-500 font-poppins text-sm">
+                                                    {subject.teacher}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                        {/* WEEKLY CLASS SCHEDULE */}
+                        <section className="mb-8">
+
+                            <div className="mb-4">
+                                <h2 className="text-gray-800 font-poppins font-semibold text-lg">
+                                    Generated Weekly Class Schedule
+                                </h2>
+
+                                <p className="text-gray-500 font-poppins text-sm mt-1">
+                                    Your automatically generated timetable from Monday to Friday.
+                                </p>
+                            </div>
+
+                            <div className="overflow-x-auto border border-gray-200 rounded-xl">
+
+                                <table className="w-full min-w-[950px] text-left border-collapse">
+
+                                    <thead className="bg-blue-50">
+                                        <tr>
+                                            <th className="px-4 py-4 text-[#2B75D8] font-poppins text-sm font-semibold border-r border-blue-100 w-[170px]">
+                                                Time
+                                            </th>
+
+                                            {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(day => (
+                                                <th
+                                                    key={day}
+                                                    className="px-4 py-4 text-center text-[#2B75D8] font-poppins text-sm font-semibold border-r border-blue-100 last:border-r-0"
+                                                >
+                                                    {day}
+                                                </th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        {shsScheduleRows.map((row, index) => {
+
+                                            if (row.type === "break") {
+                                                return (
+                                                    <tr
+                                                        key={`break-${row.name}`}
+                                                        className="bg-amber-50 border-t border-amber-100"
+                                                    >
+                                                        <td
+                                                            colSpan={6}
+                                                            className="px-4 py-3 text-center"
+                                                        >
+                                                            <p className="text-amber-700 font-poppins text-sm font-semibold">
+                                                                {row.name}
+                                                            </p>
+
+                                                            <p className="text-amber-600 font-poppins text-xs mt-1">
+                                                                {row.startTime} - {row.endTime}
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            }
+
+                                            return (
+                                                <tr
+                                                    key={`schedule-${row.startTime}-${row.endTime}`}
+                                                    className="border-t border-gray-100"
+                                                >
+
+                                                    <td className="px-4 py-4 bg-gray-50 border-r border-gray-100">
+                                                        <p className="text-gray-800 font-poppins text-sm font-semibold">
+                                                            {row.startTime} - {row.endTime}
+                                                        </p>
+                                                    </td>
+
+                                                    {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(day => {
+
+                                                        const subject = shsSchedule.find(
+                                                            item =>
+                                                                item.day === day &&
+                                                                item.startTime === row.startTime &&
+                                                                item.endTime === row.endTime
+                                                        );
+
+                                                        return (
+                                                            <td
+                                                                key={`${day}-${row.startTime}`}
+                                                                className="px-3 py-3 border-r border-gray-100 last:border-r-0 align-top"
+                                                            >
+                                                                {subject ? (
+                                                                    <div className="bg-blue-50 border border-blue-100 rounded-lg p-3 min-h-[90px]">
+
+                                                                        <p className="text-[#2B75D8] font-poppins text-xs sm:text-sm font-semibold leading-5">
+                                                                            {subject.subject}
+                                                                        </p>
+
+                                                                        <p className="text-gray-500 font-poppins text-xs mt-2">
+                                                                            {subject.teacher}
+                                                                        </p>
+
+                                                                        <p className="text-gray-400 font-poppins text-xs mt-1">
+                                                                            {subject.duration} minutes
+                                                                        </p>
+
+                                                                    </div>
+                                                                ) : (
+                                                                    <div className="min-h-[90px] flex items-center justify-center">
+                                                                        <span className="text-gray-300 font-poppins text-xs">
+                                                                            No class
+                                                                        </span>
+                                                                    </div>
+                                                                )}
+                                                            </td>
+                                                        );
+                                                    })}
+
+                                                </tr>
+                                            );
+                                        })}
+
+                                        {shsSchedule.length === 0 && (
+                                            <tr>
+                                                <td
+                                                    colSpan={6}
+                                                    className="px-5 py-10 text-center text-gray-500 font-poppins text-sm"
+                                                >
+                                                    No generated class schedule available.
+                                                </td>
+                                            </tr>
+                                        )}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <p className="text-gray-400 font-poppins text-xs mt-3">
+                                Scroll horizontally to view the complete weekly timetable on smaller screens.
+                            </p>
+
+                        </section>
+
+
+                        {/* INFORMATION NOTE */}
+                        <div className="bg-blue-50 border border-blue-100 rounded-lg p-4 mb-8">
+
+                            <p className="text-[#2B75D8] font-poppins font-semibold text-sm mb-1">
+                                Important Information
+                            </p>
+
+                            <p className="text-gray-600 font-poppins text-sm leading-6">
+                                This timetable is automatically generated for enrollment
+                                reference. Subject teachers and classroom assignments are
+                                currently placeholders and may be updated by the school
+                                administration.
+                            </p>
+
+                        </div>
+
+                        {/* NAVIGATION */}
+                        <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
+
+                            <button
+                                type="button"
+                                onClick={handleBack}
+                                className="w-full sm:w-[250px] h-[50px] rounded-[15px] border border-[#2B75D8] bg-white text-[#2B75D8] font-poppins text-[15px] hover:bg-blue-50 transition"
+                            >
+                                Back
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={handleNext}
+                                className="w-full sm:w-[250px] h-[50px] rounded-[15px] bg-[#2B75D8] text-white font-poppins text-[15px] hover:bg-[#2164bd] transition"
+                            >
+                                Continue
+                            </button>
+
+                        </div>
+
+                    </div>
+                </main>
+            )}
+
+            {/* ==============================
+                SCREEN 18: SENIOR HIGH SCHOOL TIME TABLE
+            ============================== */}
+            {currentStep === 18 && (
+                <main className="relative z-10 flex justify-center items-center px-4 pt-10 pb-16 min-h-[75vh]">
+
+                    <div className="bg-white rounded-[15px] shadow-sm border border-gray-100 w-full max-w-[850px] px-6 sm:px-12 py-12 text-center">
+
+                        {/* SUCCESS ICON */}
+                        <div className="flex justify-center mb-7">
+                            <div className="w-24 h-24 rounded-full bg-green-50 flex items-center justify-center">
+                                <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.5"
+                                        className="w-9 h-9 text-green-600"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M5 12.5 10 17l9-10"
+                                        />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* CONFIRMATION MESSAGE */}
+                        <p className="text-green-600 font-poppins text-sm font-semibold tracking-wider mb-3">
+                            ENROLLMENT APPLICATION SUBMITTED
+                        </p>
+
+                        <h1 className="text-[#2B75D8] font-poppins text-2xl sm:text-3xl font-bold mb-4">
+                            Enrollment Successfully Completed!
+                        </h1>
+
+                        <p className="text-gray-500 font-poppins text-sm sm:text-base leading-7 max-w-[600px] mx-auto mb-9">
+                            Your enrollment information has been successfully submitted
+                            to Medroso-Mendoza National High School. Thank you for
+                            completing the enrollment process.
+                        </p>
+
+                        {/* ENROLLMENT SUMMARY */}
+                        <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 mb-8 text-left">
+
+                            <h2 className="text-gray-800 font-poppins font-semibold text-base mb-5">
+                                Enrollment Summary
+                            </h2>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                                <div>
+                                    <p className="text-gray-500 font-poppins text-xs mb-1">
+                                        Student Name
+                                    </p>
+
+                                    <p className="text-gray-800 font-poppins text-sm font-semibold">
+                                        {[
+                                            formData.firstName,
+                                            formData.middleName,
+                                            formData.lastName,
+                                            formData.extensionName,
+                                        ].filter(Boolean).join(" ") || "Not provided"}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-gray-500 font-poppins text-xs mb-1">
+                                        Learner Reference Number
+                                    </p>
+
+                                    <p className="text-gray-800 font-poppins text-sm font-semibold">
+                                        {formData.lrn || "Not provided"}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-gray-500 font-poppins text-xs mb-1">
+                                        Grade Level
+                                    </p>
+
+                                    <p className="text-gray-800 font-poppins text-sm font-semibold">
+                                        Grade {formData.gradeLevel}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-gray-500 font-poppins text-xs mb-1">
+                                        School Year
+                                    </p>
+
+                                    <p className="text-gray-800 font-poppins text-sm font-semibold">
+                                        {shsEnrollmentData.schoolYear}
+                                    </p>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                        {/* INFORMATION */}
+                        <div className="bg-gray-50 border border-gray-200 rounded-lg p-5 mb-8 text-left">
+
+                            <h3 className="text-gray-800 font-poppins text-sm font-semibold mb-2">
+                                What's Next?
+                            </h3>
+
+                            <p className="text-gray-500 font-poppins text-sm leading-6">
+                                Please keep your enrollment information for future reference.
+                                The school administration will verify your submitted
+                                information and documents and provide further instructions
+                                regarding your enrollment.
+                            </p>
+
+                        </div>
+
+                        {/* COMPLETION MESSAGE */}
+                        <div className="border-t border-gray-100 pt-7">
+
+                            <h3 className="text-[#2B75D8] font-poppins font-semibold text-lg mb-2">
+                                Thank You for Choosing MMNHS!
+                            </h3>
+                        </div>
+
+                    </div>
+
+                </main>
+            )}
 
         </div>
     );
