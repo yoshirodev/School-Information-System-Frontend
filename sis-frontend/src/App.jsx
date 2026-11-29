@@ -18,8 +18,6 @@ import TeacherHome from "./pages/portal/teacher/Portal_Teacher_Home";
 import TeacherProfile from "./pages/portal/teacher/Portal_Teacher_Profile";
 import TeacherTeachingLoad from "./pages/portal/teacher/Portal_Teacher_Load";
 import TeacherStudents from "./pages/portal/teacher/Portal_Teacher_Students";
-import TeacherGrade from "./pages/portal/teacher/Portal_Teacher_Grade";
-import TeacherClearance from "./pages/portal/teacher/Portal_Teacher_Clearance";
 
 import RegistrarHome from "./pages/portal/registrar/Portal_Registrar_Home";
 import RegistrarProfile from "./pages/portal/registrar/Portal_Registrar_Profile";
@@ -49,8 +47,6 @@ function App() {
                 <Route path="/Portal_Teacher_Profile" element={<TeacherProfile />} />
                 <Route path="/Portal_Teacher_Load" element={<TeacherTeachingLoad />} />
                 <Route path="/Portal_Teacher_Students" element={<TeacherStudents />} />
-                <Route path="/Portal_Teacher_Grade" element={<TeacherGrade />} />
-                <Route path="/Portal_Teacher_Clearance" element={<TeacherClearance />} />
 
                 <Route path="/Portal_Registrar_Home" element={<RegistrarHome />} />
                 <Route path="/Portal_Registrar_Profile" element={<RegistrarProfile />} />
