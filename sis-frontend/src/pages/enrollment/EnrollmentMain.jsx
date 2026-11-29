@@ -6,6 +6,7 @@ import {
     jhsSections,
     shsSections,
     getJhsSubjects,
+    jhsScheduleConfig,
 } from "../../data/jhsEnrollmentData";
 import { shsEnrollmentData } from "../../data/shsEnrollmentData";
 
@@ -628,27 +629,27 @@ export default function EnrollmentMain() {
 
         switch (currentStep) {
             case 1:
-                if (!validateBasicInfo()) return;
+                //if (!validateBasicInfo()) return;
                 setCurrentStep(2);
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 break;
             case 2:
-                if (!validateNameInfo()) return;
+                //if (!validateNameInfo()) return;
                 setCurrentStep(3);
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 break;
             case 3:
-                if (!validateBirthInfo()) return;
+                //if (!validateBirthInfo()) return;
                 setCurrentStep(4);
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 break;
             case 4:
-                if (!validateAddressInfo()) return;
+                //if (!validateAddressInfo()) return;
                 setCurrentStep(5);
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 break;
             case 5: {
-                if (!validateGuardianInfo()) return;
+                //if (!validateGuardianInfo()) return;
 
                 const fatherUnavailable =
                     formData.fatherUnknown || formData.fatherDeceased;
@@ -666,7 +667,7 @@ export default function EnrollmentMain() {
                 break;
             }
             case 6: {
-                if (!validateFatherAddress()) return;
+                //if (!validateFatherAddress()) return;
 
                 const motherUnavailable =
                     formData.motherUnknown || formData.motherDeceased;
@@ -677,13 +678,13 @@ export default function EnrollmentMain() {
                 break;
             }
             case 7:
-                if (!validateMotherAddress()) return;
+                //if (!validateMotherAddress()) return;
 
                 setCurrentStep(8);
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 break;
             case 8:
-                if (!validateGuardianAddress()) return;
+                //if (!validateGuardianAddress()) return;
                 setCurrentStep(9);
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 break;
@@ -4218,9 +4219,12 @@ export default function EnrollmentMain() {
                                     </thead>
 
                                     <tbody>
-                                        {jhsSubjects.map((subject, index) => (
+                                        {[...new Map(
+                                            jhsSubjects.map(subject => [subject.name, subject])
+                                        ).values()].map((subject, index) => (
+
                                             <tr
-                                                key={subject.id}
+                                                key={subject.name}
                                                 className="border-t border-gray-100 hover:bg-gray-50 transition"
                                             >
                                                 <td className="px-5 py-4 text-gray-600 font-poppins text-sm">
@@ -4235,6 +4239,7 @@ export default function EnrollmentMain() {
                                                     {subject.teacher}
                                                 </td>
                                             </tr>
+
                                         ))}
 
                                         {jhsSubjects.length === 0 && (
@@ -4255,69 +4260,177 @@ export default function EnrollmentMain() {
 
                         </section>
 
+
                         {/* CLASS SCHEDULE */}
                         <section className="mb-8">
 
                             <div className="mb-4">
                                 <h2 className="text-gray-800 font-poppins font-semibold text-lg">
-                                    Class Schedule
+                                    Weekly Class Schedule
                                 </h2>
+
+                                <p className="text-gray-500 font-poppins text-sm mt-1">
+                                    Your assigned weekly timetable for Grade {formData.gradeLevel}.
+                                </p>
                             </div>
 
                             <div className="overflow-x-auto border border-gray-200 rounded-xl">
 
-                                <table className="w-full min-w-[650px] text-left">
+                                <table className="w-full min-w-[950px] text-left border-collapse">
 
                                     <thead className="bg-blue-50">
                                         <tr>
-                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
-                                                Subject
+                                            <th className="px-4 py-4 text-[#2B75D8] font-poppins text-sm font-semibold border-r border-blue-100 w-[150px]">
+                                                Period / Time
                                             </th>
 
-                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
-                                                Day
-                                            </th>
-
-                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
-                                                Time
-                                            </th>
-
-                                            <th className="px-5 py-4 text-[#2B75D8] font-poppins text-sm font-semibold">
-                                                Teacher
-                                            </th>
+                                            {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(day => (
+                                                <th
+                                                    key={day}
+                                                    className="px-4 py-4 text-center text-[#2B75D8] font-poppins text-sm font-semibold border-r border-blue-100 last:border-r-0"
+                                                >
+                                                    {day}
+                                                </th>
+                                            ))}
                                         </tr>
                                     </thead>
 
                                     <tbody>
-                                        {jhsSubjects.map((subject) => (
-                                            <tr
-                                                key={subject.id}
-                                                className="border-t border-gray-100 hover:bg-gray-50 transition"
-                                            >
-                                                <td className="px-5 py-4 text-gray-800 font-poppins text-sm font-medium">
-                                                    {subject.name}
-                                                </td>
 
-                                                <td className="px-5 py-4 text-gray-600 font-poppins text-sm">
-                                                    {subject.day}
-                                                </td>
+                                        {Array.from({ length: 8 }, (_, index) => {
+                                            const period = index + 1;
 
-                                                <td className="px-5 py-4 text-gray-600 font-poppins text-sm">
-                                                    {subject.time}
-                                                </td>
+                                            const referenceSlot = jhsSubjects.find(
+                                                subject => subject.period === period
+                                            );
 
-                                                <td className="px-5 py-4 text-gray-500 font-poppins text-sm">
-                                                    {subject.teacher}
+                                            const recessStart = jhsSubjects.find(
+                                                subject => subject.day === "Monday" && subject.period === 2
+                                            )?.endTime;
+
+                                            const recessEnd = jhsSubjects.find(
+                                                subject => subject.day === "Monday" && subject.period === 3
+                                            )?.startTime;
+
+                                            const lunchStart = jhsSubjects.find(
+                                                subject => subject.day === "Monday" && subject.period === 4
+                                            )?.endTime;
+
+                                            const lunchEnd = jhsSubjects.find(
+                                                subject => subject.day === "Monday" && subject.period === 5
+                                            )?.startTime;
+
+                                            return [
+                                                <tr
+                                                    key={`period-${period}`}
+                                                    className="border-t border-gray-100"
+                                                >
+
+                                                    <td className="px-4 py-4 bg-gray-50 border-r border-gray-100">
+                                                        <p className="text-gray-800 font-poppins text-sm font-semibold">
+                                                            Period {period}
+                                                        </p>
+
+                                                        <p className="text-gray-500 font-poppins text-xs mt-1">
+                                                            {referenceSlot?.time || "—"}
+                                                        </p>
+                                                    </td>
+
+                                                    {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(day => {
+
+                                                        const subject = jhsSubjects.find(
+                                                            item => item.day === day && item.period === period
+                                                        );
+
+                                                        return (
+                                                            <td
+                                                                key={`${day}-${period}`}
+                                                                className="px-3 py-3 border-r border-gray-100 last:border-r-0 align-top"
+                                                            >
+                                                                {subject ? (
+                                                                    <div className="bg-blue-50 border border-blue-100 rounded-lg p-3 min-h-[90px]">
+
+                                                                        <p className="text-[#2B75D8] font-poppins text-xs sm:text-sm font-semibold leading-5">
+                                                                            {subject.name}
+                                                                        </p>
+
+                                                                        <p className="text-gray-500 font-poppins text-xs mt-2">
+                                                                            {subject.teacher}
+                                                                        </p>
+
+                                                                    </div>
+                                                                ) : (
+                                                                    <div className="min-h-[90px] flex items-center justify-center">
+                                                                        <span className="text-gray-300 font-poppins text-xs">
+                                                                            No class
+                                                                        </span>
+                                                                    </div>
+                                                                )}
+                                                            </td>
+                                                        );
+                                                    })}
+
+                                                </tr>,
+
+                                                period === 2 && (
+                                                    <tr key="recess" className="bg-amber-50 border-t border-amber-100">
+                                                        <td
+                                                            colSpan={6}
+                                                            className="px-4 py-3 text-center"
+                                                        >
+                                                            <p className="text-amber-700 font-poppins text-sm font-semibold">
+                                                                Recess / Morning Break
+                                                            </p>
+
+                                                            <p className="text-amber-600 font-poppins text-xs mt-1">
+                                                                {recessStart} - {recessEnd}
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                ),
+
+                                                period === 4 && (
+                                                    <tr key="lunch" className="bg-orange-50 border-t border-orange-100">
+                                                        <td
+                                                            colSpan={6}
+                                                            className="px-4 py-3 text-center"
+                                                        >
+                                                            <p className="text-orange-700 font-poppins text-sm font-semibold">
+                                                                Lunch Break
+                                                            </p>
+
+                                                            <p className="text-orange-600 font-poppins text-xs mt-1">
+                                                                {lunchStart} - {lunchEnd}
+                                                            </p>
+                                                        </td>
+                                                    </tr>
+                                                )
+                                            ];
+                                        })}
+
+                                        {jhsSubjects.length === 0 && (
+                                            <tr>
+                                                <td
+                                                    colSpan={6}
+                                                    className="px-5 py-10 text-center text-gray-500 font-poppins text-sm"
+                                                >
+                                                    No class schedule available.
                                                 </td>
                                             </tr>
-                                        ))}
+                                        )}
+
                                     </tbody>
 
                                 </table>
 
                             </div>
 
+                            <p className="text-gray-400 font-poppins text-xs mt-3">
+                                Scroll horizontally to view the complete weekly timetable on smaller screens.
+                            </p>
+
                         </section>
+
 
                         {/* INFORMATION NOTE */}
                         <div className="bg-blue-50 border border-blue-100 rounded-lg p-4 mb-8">
