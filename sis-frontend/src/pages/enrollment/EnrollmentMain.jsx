@@ -15,6 +15,11 @@ import Navbar from "../../components/Navbar";
 import bgmain from "../../assets/bgmain.png";
 import nontLogo from "../../assets/nont_logo.png";
 
+function FieldError({ id, message }) {
+  if (!message) return null;
+  return <p id={id} role="alert" className="text-red-700 text-sm mt-1"><span aria-hidden="true">⚠ </span>{message}</p>;
+}
+
 export default function EnrollmentMain() {
     const navigate = useNavigate();
 
@@ -1232,7 +1237,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 1 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[725px] min-h-[639px] px-5 sm:px-10 lg:px-[69px] py-[26px]">
 
@@ -1271,11 +1276,11 @@ export default function EnrollmentMain() {
                                         }}
                                         placeholder="Enter your 12-digit LRN"
                                         aria-invalid={!!errors.lrn}
-                                        className="w-full h-[60px] rounded-[10px] border border-[#2B75D8] bg-white px-4 font-poppins text-base text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                        className="w-full h-[60px] rounded-[10px] border border-[#2B75D8] bg-white px-4 font-poppins text-base text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                     />
 
                                     {errors.lrn && (
-                                        <p className="text-red-500 text-sm mt-1">
+                                        <p className="text-red-700 text-sm mt-1">
                                             {errors.lrn}
                                         </p>
                                     )}
@@ -1300,7 +1305,7 @@ export default function EnrollmentMain() {
                                             updateField("gradeLevel", e.target.value)
                                         }
                                         aria-invalid={!!errors.gradeLevel}
-                                        className="w-full h-[60px] rounded-[10px] border border-[#2B75D8] bg-[rgba(43,117,216,0.25)] px-4 font-poppins text-base font-semibold text-[#2B75D8] outline-none focus:ring-2 focus:ring-[#2B75D8]/30 cursor-pointer"
+                                        className="w-full h-[60px] rounded-[10px] border border-[#2B75D8] bg-[rgba(43,117,216,0.25)] px-4 font-poppins text-base font-semibold text-[#1458B2] outline-none focus:ring-2 focus:ring-[#1458B2] cursor-pointer"
                                     >
                                         <option value="" disabled>
                                             --- Select ---
@@ -1318,7 +1323,7 @@ export default function EnrollmentMain() {
                                     </select>
 
                                     {errors.gradeLevel && (
-                                        <p className="text-red-500 text-sm mt-1">
+                                        <p className="text-red-700 text-sm mt-1">
                                             {errors.gradeLevel}
                                         </p>
                                     )}
@@ -1376,7 +1381,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 2 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
@@ -1421,11 +1426,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter last name"
                                             aria-invalid={!!errors.lastName}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.lastName && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.lastName}
                                             </p>
                                         )}
@@ -1449,11 +1454,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter first name"
                                             aria-invalid={!!errors.firstName}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.firstName && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.firstName}
                                             </p>
                                         )}
@@ -1477,11 +1482,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter middle name"
                                             aria-invalid={!!errors.middleName}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.middleName && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.middleName}
                                             </p>
                                         )}
@@ -1504,7 +1509,7 @@ export default function EnrollmentMain() {
                                                 updateField("extensionName", e.target.value)
                                             }
                                             placeholder="Enter extension name (optional)"
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
                                     </div>
 
@@ -1565,7 +1570,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 3 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
@@ -1608,7 +1613,7 @@ export default function EnrollmentMain() {
                                             value={formData.sex}
                                             onChange={(e) => updateField("sex", e.target.value)}
                                             aria-invalid={!!errors.sex}
-                                            className="w-full h-[49px] rounded-[10px] border border-[#2B75D8] bg-[rgba(43,117,216,0.25)] px-4 font-poppins text-base font-semibold text-[#2B75D8] outline-none focus:ring-2 focus:ring-[#2B75D8]/30 cursor-pointer"
+                                            className="w-full h-[49px] rounded-[10px] border border-[#2B75D8] bg-[rgba(43,117,216,0.25)] px-4 font-poppins text-base font-semibold text-[#1458B2] outline-none focus:ring-2 focus:ring-[#1458B2] cursor-pointer"
                                         >
                                             <option value="" disabled>
                                                 --- Select ---
@@ -1624,7 +1629,7 @@ export default function EnrollmentMain() {
                                         </select>
 
                                         {errors.sex && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.sex}
                                             </p>
                                         )}
@@ -1647,11 +1652,11 @@ export default function EnrollmentMain() {
                                             max={new Date().toLocaleDateString("en-CA")}
                                             onChange={(e) => updateField("birthday", e.target.value)}
                                             aria-invalid={!!errors.birthday}
-                                            className="w-full h-[49px] rounded-[10px] border border-[#2B75D8] bg-[rgba(43,117,216,0.25)] px-4 font-poppins text-base font-semibold text-[#2B75D8] outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[49px] rounded-[10px] border border-[#2B75D8] bg-[rgba(43,117,216,0.25)] px-4 font-poppins text-base font-semibold text-[#1458B2] outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.birthday && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.birthday}
                                             </p>
                                         )}
@@ -1676,11 +1681,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter Place of Birth"
                                             aria-invalid={!!errors.placeOfBirth}
-                                            className="w-full h-[51px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[51px] rounded-[10px] border border-[#2B75D8] bg-white px-[13px] font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.placeOfBirth && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.placeOfBirth}
                                             </p>
                                         )}
@@ -1709,7 +1714,7 @@ export default function EnrollmentMain() {
                                             className="w-full h-[51px] rounded-[10px] border border-[#2B75D8] bg-gray-50 px-[13px] font-poppins text-[15px] text-black outline-none"
                                         />
 
-                                        <p className="text-gray-400 text-xs mt-1">
+                                        <p className="text-gray-600 text-xs mt-1">
                                             Automatically calculated from birthday.
                                         </p>
                                     </div>
@@ -1780,7 +1785,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 4 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
@@ -1830,11 +1835,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter house no. / street"
                                             aria-invalid={!!errors.houseNoStreet}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.houseNoStreet && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.houseNoStreet}
                                             </p>
                                         )}
@@ -1858,11 +1863,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter sitio / street name"
                                             aria-invalid={!!errors.sitioStreet}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.sitioStreet && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.sitioStreet}
                                             </p>
                                         )}
@@ -1891,11 +1896,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter ZIP code"
                                             aria-invalid={!!errors.zipCode}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.zipCode && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.zipCode}
                                             </p>
                                         )}
@@ -1916,14 +1921,14 @@ export default function EnrollmentMain() {
                                             value={formData.barangay}
                                             onChange={(e) => updateField("barangay", e.target.value)}
                                             aria-invalid={!!errors.barangay}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         >
                                             <option value="">--- Select Barangay ---</option>
                                             {barangays.map((barangay) => <option key={barangay} value={barangay}>{barangay}</option>)}
                                         </select>
 
                                         {errors.barangay && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.barangay}
                                             </p>
                                         )}
@@ -1947,11 +1952,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter province"
                                             aria-invalid={!!errors.province}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.province && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.province}
                                             </p>
                                         )}
@@ -1975,11 +1980,11 @@ export default function EnrollmentMain() {
                                             }
                                             placeholder="Enter municipality / city"
                                             aria-invalid={!!errors.municipalityCity}
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
 
                                         {errors.municipalityCity && (
-                                            <p className="text-red-500 text-sm mt-1">
+                                            <p className="text-red-700 text-sm mt-1">
                                                 {errors.municipalityCity}
                                             </p>
                                         )}
@@ -2049,7 +2054,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 5 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
@@ -2132,7 +2137,7 @@ export default function EnrollmentMain() {
                                                         onChange={(e) =>
                                                             handleUnknownParent(person.prefix, e.target.checked)
                                                         }
-                                                        className="w-4 h-4 accent-[#2B75D8] cursor-pointer disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed"
+                                                        className="w-4 h-4 accent-[#2B75D8] cursor-pointer disabled:bg-gray-100 disabled:text-gray-600 disabled:cursor-not-allowed"
                                                     />
 
                                                     I don't know this parent's name
@@ -2169,11 +2174,11 @@ export default function EnrollmentMain() {
                                                         person.prefix !== "guardian" &&
                                                         formData[`${person.prefix}Unknown`]
                                                     }
-                                                    className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed"
+                                                    className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] disabled:bg-gray-100 disabled:text-gray-600 disabled:cursor-not-allowed"
                                                 />
 
                                                 {errors[`${person.prefix}LastName`] && (
-                                                    <p className="text-red-500 text-xs mt-1">
+                                                    <p className="text-red-700 text-xs mt-1">
                                                         {errors[`${person.prefix}LastName`]}
                                                     </p>
                                                 )}
@@ -2204,11 +2209,11 @@ export default function EnrollmentMain() {
                                                         person.prefix !== "guardian" &&
                                                         formData[`${person.prefix}Unknown`]
                                                     }
-                                                    className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed"
+                                                    className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] disabled:bg-gray-100 disabled:text-gray-600 disabled:cursor-not-allowed"
                                                 />
 
                                                 {errors[`${person.prefix}FirstName`] && (
-                                                    <p className="text-red-500 text-xs mt-1">
+                                                    <p className="text-red-700 text-xs mt-1">
                                                         {errors[`${person.prefix}FirstName`]}
                                                     </p>
                                                 )}
@@ -2238,7 +2243,7 @@ export default function EnrollmentMain() {
                                                         person.prefix !== "guardian" &&
                                                         formData[`${person.prefix}Unknown`]
                                                     }
-                                                    className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed"
+                                                    className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] disabled:bg-gray-100 disabled:text-gray-600 disabled:cursor-not-allowed"
                                                 />
                                             </div>
 
@@ -2269,11 +2274,11 @@ export default function EnrollmentMain() {
                                                         person.prefix !== "guardian" &&
                                                         formData[`${person.prefix}Unknown`]
                                                     }
-                                                    className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed"
+                                                    className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] disabled:bg-gray-100 disabled:text-gray-600 disabled:cursor-not-allowed"
                                                 />
 
                                                 {errors[`${person.prefix}ContactNumber`] && (
-                                                    <p className="text-red-500 text-xs mt-1">
+                                                    <p className="text-red-700 text-xs mt-1">
                                                         {errors[`${person.prefix}ContactNumber`]}
                                                     </p>
                                                 )}
@@ -2347,7 +2352,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 6 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
@@ -2430,7 +2435,7 @@ export default function EnrollmentMain() {
                                                     value={formData[field.name] || ""}
                                                     onChange={(e) => updateField(field.name, e.target.value)}
                                                     aria-invalid={!!errors[field.name]}
-                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 ${
+                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] ${
                                                         errors[field.name] ? "border-red-500" : "border-[#2B75D8]"
                                                     }`}
                                                 >
@@ -2448,14 +2453,14 @@ export default function EnrollmentMain() {
                                                     onChange={(e) => updateField(field.name, e.target.value)}
                                                     placeholder={field.placeholder}
                                                     aria-invalid={!!errors[field.name]}
-                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 ${
+                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] ${
                                                         errors[field.name] ? "border-red-500" : "border-[#2B75D8]"
                                                     }`}
                                                 />
                                             )}
 
                                             {errors[field.name] && (
-                                                <p className="text-red-500 text-sm mt-1">
+                                                <p className="text-red-700 text-sm mt-1">
                                                     {errors[field.name]}
                                                 </p>
                                             )}
@@ -2526,7 +2531,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 7 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
                         {/* Heading */}
@@ -2599,7 +2604,7 @@ export default function EnrollmentMain() {
                                                     value={formData[field.name] || ""}
                                                     onChange={(e) => updateField(field.name, e.target.value)}
                                                     aria-invalid={!!errors[field.name]}
-                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 ${
+                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] ${
                                                         errors[field.name] ? "border-red-500" : "border-[#2B75D8]"
                                                     }`}
                                                 >
@@ -2617,14 +2622,14 @@ export default function EnrollmentMain() {
                                                     onChange={(e) => updateField(field.name, e.target.value)}
                                                     placeholder={field.placeholder}
                                                     aria-invalid={!!errors[field.name]}
-                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 ${
+                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] ${
                                                         errors[field.name] ? "border-red-500" : "border-[#2B75D8]"
                                                     }`}
                                                 />
                                             )}
 
                                             {errors[field.name] && (
-                                                <p className="text-red-500 text-sm mt-1">
+                                                <p className="text-red-700 text-sm mt-1">
                                                     {errors[field.name]}
                                                 </p>
                                             )}
@@ -2687,7 +2692,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 8 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
                         {/* Heading */}
@@ -2767,7 +2772,7 @@ export default function EnrollmentMain() {
                                                     value={formData[field.name] || ""}
                                                     onChange={(e) => updateField(field.name, e.target.value)}
                                                     aria-invalid={!!errors[field.name]}
-                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 ${
+                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] ${
                                                         errors[field.name] ? "border-red-500" : "border-[#2B75D8]" 
                                                     }`}
                                                 >
@@ -2785,12 +2790,12 @@ export default function EnrollmentMain() {
                                                     onChange={(e) => updateField(field.name, e.target.value)}
                                                     placeholder={field.placeholder}
                                                     aria-invalid={!!errors[field.name]}
-                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 ${
+                                                    className={`w-full h-[50px] rounded-[10px] border bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] ${
                                                         errors[field.name] ? "border-red-500" : "border-[#2B75D8]"
                                                     }`}
                                                 />
                                             )} {errors[field.name] && (
-                                                <p className="text-red-500 text-sm mt-1">
+                                                <p className="text-red-700 text-sm mt-1">
                                                     {errors[field.name]}
                                                 </p>
                                             )}
@@ -2849,7 +2854,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 9 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
@@ -2894,7 +2899,7 @@ export default function EnrollmentMain() {
                                                 updateField("psaBirthCertificateNo", e.target.value)
                                             }
                                             placeholder="Enter PSA Birth Certificate No."
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
                                     </div>
 
@@ -2915,7 +2920,7 @@ export default function EnrollmentMain() {
                                                 updateField("motherTongue", e.target.value)
                                             }
                                             placeholder="Enter Mother Tongue"
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
                                     </div>
 
@@ -2975,7 +2980,7 @@ export default function EnrollmentMain() {
                                         }
                                         placeholder="Enter Indigenous Peoples community"
                                         disabled={formData.isIndigenous !== "yes"}
-                                        className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                                        className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] disabled:bg-gray-100 disabled:cursor-not-allowed"
                                     />
 
                                 </div>
@@ -3034,7 +3039,7 @@ export default function EnrollmentMain() {
                                         }
                                         placeholder="Enter 4Ps Household ID number"
                                         disabled={formData.isFourPsBeneficiary !== "yes"}
-                                        className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                                        className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2] disabled:bg-gray-100 disabled:cursor-not-allowed"
                                     />
 
                                 </div>
@@ -3091,7 +3096,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 10 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
                         {/* Page Heading */}
@@ -3353,7 +3358,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 11 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
@@ -3404,7 +3409,7 @@ export default function EnrollmentMain() {
                                                 updateField("lastGradeLevelCompleted", e.target.value)
                                             }
                                             placeholder="Enter grade level completed"
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
                                     </div>
 
@@ -3426,7 +3431,7 @@ export default function EnrollmentMain() {
                                                 updateField("lastSchoolYearCompleted", e.target.value)
                                             }
                                             placeholder="e.g. 2024-2025"
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
                                     </div>
 
@@ -3448,7 +3453,7 @@ export default function EnrollmentMain() {
                                                 updateField("lastSchoolAttended", e.target.value)
                                             }
                                             placeholder="Enter last school attended"
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
                                     </div>
 
@@ -3470,7 +3475,7 @@ export default function EnrollmentMain() {
                                                 updateField("schoolId", e.target.value)
                                             }
                                             placeholder="Enter school ID"
-                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                                            className="w-full h-[50px] rounded-[10px] border border-[#2B75D8] bg-white px-3 font-poppins text-[15px] text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                                         />
                                     </div>
 
@@ -3549,7 +3554,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 12 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[639px] px-5 sm:px-8 py-[26px]">
 
                         <h1 className="text-[#2B75D8] font-poppins text-xl sm:text-[28px] font-semibold leading-9 mb-8">
@@ -3742,7 +3747,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 13 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[704px] px-5 sm:px-8 py-[26px]">
 
                         {/* Page Heading */}
@@ -3990,7 +3995,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 14 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] min-h-[704px] px-5 sm:px-8 py-[26px] relative">
 
@@ -4097,7 +4102,7 @@ export default function EnrollmentMain() {
                                             <button
                                                 type="button"
                                                 onClick={() => removeUploadedFile(index)}
-                                                className="text-red-500 hover:text-red-700 text-sm font-poppins shrink-0"
+                                                className="text-red-700 hover:text-red-900 text-sm font-poppins shrink-0"
                                             >
                                                 Remove
                                             </button>
@@ -4112,7 +4117,7 @@ export default function EnrollmentMain() {
                         {status && (
                             <p
                                 role="alert"
-                                className="text-red-500 text-sm text-center mt-4 font-poppins"
+                                className="text-red-700 text-sm text-center mt-4 font-poppins"
                             >
                                 {status}
                             </p>
@@ -4172,7 +4177,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 15 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] px-5 sm:px-10 py-8">
 
@@ -4465,7 +4470,7 @@ export default function EnrollmentMain() {
                                                                     </div>
                                                                 ) : (
                                                                     <div className="min-h-[90px] flex items-center justify-center">
-                                                                        <span className="text-gray-300 font-poppins text-xs">
+                                                                        <span className="text-gray-600 font-poppins text-xs">
                                                                             No class
                                                                         </span>
                                                                     </div>
@@ -4529,7 +4534,7 @@ export default function EnrollmentMain() {
 
                             </div>
 
-                            <p className="text-gray-400 font-poppins text-xs mt-3">
+                            <p className="text-gray-600 font-poppins text-xs mt-3">
                                 Scroll horizontally to view the complete weekly timetable on smaller screens.
                             </p>
 
@@ -4583,7 +4588,7 @@ export default function EnrollmentMain() {
             ============================== */}
 
             {currentStep === 16 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1100px] px-5 sm:px-10 py-8">
 
@@ -4799,7 +4804,7 @@ export default function EnrollmentMain() {
                                             >
 
                                                 {/* TRACK NAME */}
-                                                <p className="text-gray-400 font-poppins text-xs mb-1">
+                                                <p className="text-gray-600 font-poppins text-xs mb-1">
                                                     {cluster.trackName}
                                                 </p>
 
@@ -4829,7 +4834,7 @@ export default function EnrollmentMain() {
                                                                         item.subject
                                                                     )
                                                                 }
-                                                                className="text-red-500 text-xs font-poppins hover:underline shrink-0"
+                                                                className="text-red-700 text-xs font-poppins hover:underline shrink-0"
                                                             >
                                                                 Remove
                                                             </button>
@@ -4847,7 +4852,7 @@ export default function EnrollmentMain() {
                             )}
 
                             {errors.shsSelectedElectives && (
-                                <p className="text-red-500 text-sm font-poppins mt-3">
+                                <p className="text-red-700 text-sm font-poppins mt-3">
                                     {errors.shsSelectedElectives}
                                 </p>
                             )}
@@ -4984,7 +4989,7 @@ export default function EnrollmentMain() {
                                                 <span className={`block text-[11px] font-poppins mt-1 ${
                                                     activeShsCluster === cluster.id
                                                         ? "text-blue-100"
-                                                        : "text-gray-400"
+                                                        : "text-gray-600"
                                                 }`}>
                                                     {count} selected
                                                 </span>
@@ -5117,7 +5122,7 @@ export default function EnrollmentMain() {
                 SCREEN 17: SENIOR HIGH SCHOOL TIME TABLE
             ============================== */}
             {currentStep === 17 && (
-                <main className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
+                <main id="main-content" className="relative z-10 flex justify-center px-4 pt-[21px] pb-12">
 
                     <div className="bg-white rounded-[10px] w-full max-w-[1366px] px-5 sm:px-10 py-8">
 
@@ -5471,14 +5476,14 @@ export default function EnrollmentMain() {
                                                                             {subject.teacher}
                                                                         </p>
 
-                                                                        <p className="text-gray-400 font-poppins text-xs mt-1">
+                                                                        <p className="text-gray-600 font-poppins text-xs mt-1">
                                                                             {subject.duration} minutes
                                                                         </p>
 
                                                                     </div>
                                                                 ) : (
                                                                     <div className="min-h-[90px] flex items-center justify-center">
-                                                                        <span className="text-gray-300 font-poppins text-xs">
+                                                                        <span className="text-gray-600 font-poppins text-xs">
                                                                             No class
                                                                         </span>
                                                                     </div>
@@ -5508,7 +5513,7 @@ export default function EnrollmentMain() {
 
                             </div>
 
-                            <p className="text-gray-400 font-poppins text-xs mt-3">
+                            <p className="text-gray-600 font-poppins text-xs mt-3">
                                 Scroll horizontally to view the complete weekly timetable on smaller screens.
                             </p>
 
@@ -5560,7 +5565,7 @@ export default function EnrollmentMain() {
                 SCREEN 18: SENIOR HIGH SCHOOL TIME TABLE
             ============================== */}
             {currentStep === 18 && (
-                <main className="relative z-10 flex justify-center items-center px-4 pt-10 pb-16 min-h-[75vh]">
+                <main id="main-content" className="relative z-10 flex justify-center items-center px-4 pt-10 pb-16 min-h-[75vh]">
 
                     <div className="bg-white rounded-[15px] shadow-sm border border-gray-100 w-full max-w-[850px] px-6 sm:px-12 py-12 text-center">
 
