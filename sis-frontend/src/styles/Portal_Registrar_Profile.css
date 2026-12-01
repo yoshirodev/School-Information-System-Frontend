@@ -299,6 +299,8 @@
   font-size: 13px;
 }
 
+.request-status-filter:focus-visible { outline: 3px solid #1458B2; outline-offset: 2px; }
+
 .registrar-profile-form-group input:focus,
 .registrar-profile-form-group textarea:focus {
   border-color: #2d75d9;

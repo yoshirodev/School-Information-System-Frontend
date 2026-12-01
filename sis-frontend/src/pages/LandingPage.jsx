@@ -83,7 +83,7 @@ export default function LandingPage() {
     <div className="bg-white min-h-screen w-full overflow-x-hidden">
 
       {/* HEADER */}
-      <header className="relative z-20 bg-[#2B75D8] w-full min-h-[109px]">
+      <header className="relative z-20 bg-[#1F65C4] w-full min-h-[109px]">
         <div className="max-w-[1440px] mx-auto min-h-[109px] px-6 lg:px-[34px] flex flex-col lg:flex-row items-center justify-between gap-4 py-4">
 
           {/* SCHOOL LOGO */}

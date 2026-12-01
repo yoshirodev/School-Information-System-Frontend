@@ -184,7 +184,7 @@
 }
 
 .request-search input::placeholder {
-  color: #9aa6b5;
+  color: #6b7280;
 }
 
 .request-status-filter {
@@ -199,7 +199,7 @@
   outline: none;
   cursor: pointer;
 }
-
+.request-status-filter:focus-visible { outline: 3px solid #1458B2; outline-offset: 2px; }
 .request-status-filter:focus {
   border-color: #2b75d8;
 }

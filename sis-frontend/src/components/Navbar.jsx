@@ -8,7 +8,7 @@ const navigationLinks = [
 
 export default function Navbar({ logo, purpose }) {
   return (
-    <header className="absolute top-0 left-0 z-20 bg-[#2B75D8] w-full min-h-[109px] px-5 sm:px-[34px] py-4 flex flex-wrap items-center justify-between gap-4">
+    <header className="absolute top-0 left-0 z-20 bg-[#1F65C4] w-full min-h-[109px] px-5 sm:px-[34px] py-4 flex flex-wrap items-center justify-between gap-4">
 
       {/* School Branding */}
       <div className="flex items-center gap-3 max-w-[667px]">
@@ -28,7 +28,7 @@ export default function Navbar({ logo, purpose }) {
       {/* Navigation */}
       <nav
         aria-label="Main navigation"
-        className="flex flex-wrap items-center gap-5 sm:gap-8 text-[#F3F4F6] font-inter text-sm sm:text-base"
+        className="flex flex-wrap items-center gap-5 sm:gap-8 text-white font-inter text-sm sm:text-base"
       >
         {navigationLinks.map((link) => (
           <a

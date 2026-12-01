@@ -137,11 +137,11 @@ export default function EnrollRegis() {
                             placeholder="Enter Email"
                             aria-invalid={!!errors.email}
                             aria-describedby={errors.email ? "email-error" : undefined}
-                            className="w-full h-[60px] rounded-[10px] border border-[#2B75D8] bg-white px-[15px] text-[15px] font-poppins text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                            className="w-full h-[60px] rounded-[10px] border border-[#2B75D8] bg-white px-[15px] text-[15px] font-poppins text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                             />
 
                             {errors.email && (
-                            <p id="email-error" className="text-red-500 text-sm mt-1">
+                            <p id="email-error" className="text-red-700 text-sm mt-1">
                                 {errors.email}
                             </p>
                             )}
@@ -173,11 +173,11 @@ export default function EnrollRegis() {
                             placeholder="Enter Phone Number"
                             aria-invalid={!!errors.phone}
                             aria-describedby={errors.phone ? "phone-error" : undefined}
-                            className="w-full h-[60px] rounded-[10px] border border-[#2B75D8] bg-white px-4 text-[15px] font-poppins text-black outline-none focus:ring-2 focus:ring-[#2B75D8]/30"
+                            className="w-full h-[60px] rounded-[10px] border border-[#2B75D8] bg-white px-4 text-[15px] font-poppins text-black outline-none focus:ring-2 focus:ring-[#1458B2]"
                             />
 
                             {errors.phone && (
-                            <p id="phone-error" className="text-red-500 text-sm mt-1">
+                            <p id="phone-error" className="text-red-700 text-sm mt-1">
                                 {errors.phone}
                             </p>
                             )}

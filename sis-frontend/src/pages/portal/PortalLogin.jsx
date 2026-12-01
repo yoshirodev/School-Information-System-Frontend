@@ -119,7 +119,7 @@ export default function PortalLogin() {
                                     placeholder="Enter your username"
                                     autoComplete="username"
                                     required
-                                    className="h-[60px] w-full rounded-[10px] border border-[#2B75D8] bg-white px-4 font-poppins text-[15px] text-black outline-none transition-all placeholder:text-gray-400 focus:border-[#1D5FB5] focus:ring-2 focus:ring-blue-200"
+                                    className="h-[60px] w-full rounded-[10px] border border-[#2B75D8] bg-white px-4 font-poppins text-[15px] text-black outline-none transition-all placeholder:text-gray-500 focus:border-[#1D5FB5] focus:ring-2 focus:ring-blue-200"
                                 />
                             </div>
 
@@ -139,7 +139,7 @@ export default function PortalLogin() {
                                     placeholder="Enter your password"
                                     autoComplete="current-password"
                                     required
-                                    className="h-[60px] w-full rounded-[10px] border border-[#2B75D8] bg-white px-4 font-poppins text-[15px] text-black outline-none transition-all placeholder:text-gray-400 focus:border-[#1D5FB5] focus:ring-2 focus:ring-blue-200"
+                                    className="h-[60px] w-full rounded-[10px] border border-[#2B75D8] bg-white px-4 font-poppins text-[15px] text-black outline-none transition-all placeholder:text-gray-500 focus:border-[#1D5FB5] focus:ring-2 focus:ring-blue-200"
                                 />
                             </div>
 
