@@ -200,7 +200,7 @@ export default function Portal_Registrar_Req() {
     <div className="registrar-request-layout">
       <RegistrarNavbar activePage="document-request-management" />
 
-      <main className="registrar-request-main">
+      <main id="main-content" className="registrar-request-main">
         <header className="registrar-request-header">
           <div>
             <p className="registrar-request-eyebrow">

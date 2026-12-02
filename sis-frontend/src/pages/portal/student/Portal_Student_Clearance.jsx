@@ -43,7 +43,7 @@ function PortalStudentClearance({ student, onLogout }) {
         onLogout={onLogout}
       />
 
-      <main className="student-clearance-main">
+      <main id="main-content" className="student-clearance-main">
         <header className="student-clearance-header">
           <h1>Clearance</h1>
           <p>School Year {schoolYear}</p>

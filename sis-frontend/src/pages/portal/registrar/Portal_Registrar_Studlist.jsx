@@ -241,7 +241,7 @@ export default function RegistrarStudentList() {
       <RegistrarNavbar activePage="students" />
 
       {/* Main Layout */}
-      <main className="flex min-h-screen w-full box-border justify-center bg-white px-3 pb-[25px] pt-[60px] md:ml-[195px] md:w-[calc(100%-195px)] md:px-6 md:pb-[30px] md:pt-3">
+      <main id="main-content" className="flex min-h-screen w-full box-border justify-center bg-white px-3 pb-[25px] pt-[60px] md:ml-[195px] md:w-[calc(100%-195px)] md:px-6 md:pb-[30px] md:pt-3">
         <div className="w-full min-w-0 max-w-[1250px] md:w-[90%]">
 
           {/* Header */}
