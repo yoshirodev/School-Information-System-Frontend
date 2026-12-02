@@ -84,13 +84,13 @@ export default function EnrollRegis() {
             <div className="absolute inset-x-0 top-[109px] bottom-0 overflow-hidden">
                 <img
                     src={bgmain}
-                    alt=""
+                    alt="main background"
                     className="h-full w-full object-cover"
                 />
             </div>
 
             {/* Enrollment Card */}
-            <main className="relative z-10 flex justify-center px-4 pt-44 pb-12">
+            <main id="main-content" className="relative z-10 flex justify-center px-4 pt-44 pb-12">
 
                 <div className="bg-white rounded-[10px] w-full max-w-[638px] min-h-[632px] relative">
 

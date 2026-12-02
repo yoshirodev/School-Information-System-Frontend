@@ -139,7 +139,7 @@ function PortalStudentRequest({ onLogout }) {
         onLogout={onLogout}
       />
 
-      <main className="student-request-main">
+      <main id="main-content" className="student-request-main">
         <header className="student-request-header">
           <h1>Document Request</h1>
           <p>School Year 2026-2027</p>

@@ -54,7 +54,7 @@ function PortalStudentGrades({ student, onLogout }) {
         onLogout={onLogout}
       />
 
-      <main className="student-grades-main">
+      <main id="main-content" className="student-grades-main">
         <header className="student-grades-header">
           <h1>My Grades</h1>
           <p>School Year {schoolYear}</p>

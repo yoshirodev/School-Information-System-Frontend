@@ -610,7 +610,7 @@ const getTermGradeData = (termId) => {
     <div className="min-h-screen w-full overflow-x-hidden bg-white">
       <TeacherNavbar activePage="students" onLogout={onLogout} />
 
-      <main className="ml-0 min-h-screen w-full px-3 py-5 sm:px-5 md:ml-[250px] md:w-[calc(100%-250px)] md:px-6 md:py-7 lg:px-8 xl:px-10">
+      <main id="main-content" className="ml-0 min-h-screen w-full px-3 py-5 sm:px-5 md:ml-[250px] md:w-[calc(100%-250px)] md:px-6 md:py-7 lg:px-8 xl:px-10">
 
         {/* STUDENTS PAGE */}
         {activePage === 4 && (

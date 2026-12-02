@@ -58,7 +58,7 @@ function StudentProfile({
         onLogout={onLogout}
       />
 
-      <main className="student-profile-main">
+      <main id="main-content" className="student-profile-main">
         <header className="student-profile-header">
           <h1>Teacher Profile</h1>
           <p>View and manage your personal information</p>

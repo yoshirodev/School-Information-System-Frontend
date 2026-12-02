@@ -73,12 +73,12 @@ export default function PortalLogin() {
             <div className="absolute inset-x-0 top-[109px] bottom-0 overflow-hidden">
                 <img
                     src={bgmain}
-                    alt=""
+                    alt="main background"
                     className="h-full w-full object-cover"
                 />
             </div>
 
-            <main className="relative z-10 flex justify-center px-4 pt-44 pb-12">
+            <main id="main-content" className="relative z-10 flex justify-center px-4 pt-44 pb-12">
 
                 <div className="w-full max-w-[638px] min-h-[632px] overflow-hidden rounded-[10px] bg-white shadow-lg">
 

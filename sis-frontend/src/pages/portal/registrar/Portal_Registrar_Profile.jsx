@@ -134,7 +134,7 @@ function Portal_Registrar_Profile({
       />
 
       {/* Main Content */}
-      <main className="registrar-profile-main">
+      <main id="main-content" className="registrar-profile-main">
 
         <header className="registrar-profile-header">
           <h1>Registrar Profile</h1>

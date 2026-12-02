@@ -61,7 +61,7 @@ export default function TeacherTeachingLoad() {
     <div className="teacher-load-layout">
       <TeacherNavbar activePage="teaching-load" />
 
-      <main className="teacher-load-main">
+      <main id="main-content" className="teacher-load-main">
         <header className="teacher-load-header">
           <h1>Teaching Load</h1>
           <p>School Year {schoolYear}</p>

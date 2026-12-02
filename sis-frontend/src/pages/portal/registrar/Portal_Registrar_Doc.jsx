@@ -224,7 +224,7 @@ export default function Portal_Registrar_Doc() {
     <div className="registrar-document-layout">
       <RegistrarNavbar activePage="grades" />
 
-      <main className="registrar-document-main">
+      <main id="main-content" className="registrar-document-main">
         <div className="registrar-document-content">
           {/* Page Heading */}
           <header className="registrar-document-heading">

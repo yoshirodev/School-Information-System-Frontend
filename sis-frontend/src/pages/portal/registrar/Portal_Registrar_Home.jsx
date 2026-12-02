@@ -206,7 +206,7 @@ export default function Portal_Registrar_Home({
         onLogout={logout}
       />
 
-      <main className="registrar-main">
+      <main id="main-content" className="registrar-main">
         <div className="registrar-dashboard-grid">
           <div className="registrar-left-column">
 

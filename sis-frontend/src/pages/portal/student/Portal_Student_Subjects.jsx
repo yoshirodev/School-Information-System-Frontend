@@ -106,7 +106,7 @@ function PortalStudentSubjects({
         onLogout={onLogout}
       />
 
-      <main className="student-subjects-main">
+      <main id="main-content" className="student-subjects-main">
         <header className="student-subjects-header">
           <h1>Subjects</h1>
           <p>School Year {schoolYear}</p>

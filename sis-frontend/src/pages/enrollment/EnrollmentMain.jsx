@@ -1177,7 +1177,7 @@ export default function EnrollmentMain() {
             <div className="absolute inset-x-0 top-0 bottom-0 overflow-hidden">
                 <img
                     src={bgmain}
-                    alt=""
+                    alt="main background"
                     className="h-full w-full object-cover"
                 />
             </div>

@@ -163,7 +163,7 @@ export default function StudentHome({
         onLogout={onLogout}
       />
 
-      <main className="student-main">
+      <main id="main-content" className="student-main">
         <div className="student-dashboard-grid">
 
           {/* LEFT COLUMN */}
